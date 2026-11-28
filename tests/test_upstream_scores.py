@@ -63,7 +63,7 @@ def test_sp_dependency_map_matches_committed_input_tables():
 def test_no_scores_or_overlays_of_official_samples_in_the_repo():
     bad = [p for p in (REPO / "tables").rglob("*") if p.is_file() and ("overlay" in p.name.lower() or p.name.startswith("up_") or "upstream_scores" in p.name)]
     assert not bad, bad
-    allowed = {"release_audit.json", "release_file_hashes.csv", "required_inputs.csv", "baseline_artifact_hashes.csv", "schema_audit_branches.csv", "schema_audit_summary.json", "sample_applicability.csv", "official_id_space_summary.csv", "beam_off_membership_ledger.csv", "membership_audit_result.csv", "fixture_closure_report.json", "membership_audit_summary.json", "official_vs_aurora_membership.csv"}
+    allowed = {"release_audit.json", "release_file_hashes.csv", "required_inputs.csv", "baseline_artifact_hashes.csv", "schema_audit_branches.csv", "schema_audit_summary.json", "sample_applicability.csv", "official_id_space_summary.csv", "beam_off_membership_ledger.csv", "membership_audit_result.csv", "fixture_closure_report.json", "membership_audit_summary.json", "official_vs_aurora_membership.csv", "generator_provenance_facts.csv", "beam_off_exposure_ledger_by_partition.csv"}
     assert {p.name for p in (REPO / "tables/upstream_release").iterdir()} <= allowed        # metadata / provenance only: no score table of any sample
 
 
@@ -419,3 +419,12 @@ def test_closure_script_report_is_exact(tmp_path):
         assert all(not v["cand_columns_mismatching"] and v["keys_equal"] and all(not o["mismatching_columns"] for o in v["objs"].values()) for k, v in b.items() if k.startswith("V3_"))
         assert all(all(o["exact"] == o["n"] for o in v["outputs"].values()) for v in b["V4_in_chain"].values()) and all(v["joined_one_to_one"] for v in b["V5_identity"].values())
     assert all(not v["features_D_columns_not_exact"] and v["raw_features_unchanged"] and all(d["bits_equal"] == d["rows"] for d in v.values() if isinstance(d, dict) and "bits_equal" in d) for v in rep["sp_chain"].values())
+
+
+def test_beam_off_partition_ledger_and_provenance_facts_are_recorded():
+    g = pd.read_csv(REPO / "tables/upstream_release/beam_off_exposure_ledger_by_partition.csv").set_index("parity")
+    assert g.loc["even", "files"] == 486 and g.loc["odd", "files"] == 572 and g.loc["even", "events"] == 22894 and g.loc["odd", "events"] == 27076
+    assert g.loc["even", "gates"] + g.loc["odd", "gates"] == 2542847                                  # the committed all-file counter sum; counters only, no scale factor stored
+    assert not [c for c in g.columns if "scale" in c.lower() or "factor" in c.lower() and c != "note"]
+    f = pd.read_csv(REPO / "tables/upstream_release/generator_provenance_facts.csv"); assert f.source.str.contains("SAM parentage").any() and f.source.str.contains("seed policy").any() and f.source.str.contains("Hypothetical").any()
+    assert "NOT a finding" in f[f.source.str.contains("Hypothetical")].source.iloc[0]

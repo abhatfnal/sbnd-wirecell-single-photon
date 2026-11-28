@@ -65,8 +65,8 @@ def main():
     rel_dirs = [os.path.join(a.releases, "nue_round4_ruleA_v2/wirecell/main"), os.path.join(a.releases, "numu_round3af/wirecell"), a.shipped]
     route, fps = wuc.inventory.identify_route(":".join(rel_dirs)); rep["blocks"]["weights_route"] = dict(route=route, fingerprints=fps)
     inv = json.loads((REPO / "third_party/wc_upstream_chain_bundle/wc_upstream_chain/data/shipped_inventory.json").read_text())["files"]
-    nm = {k: v for k, v in inv.items() if k in ("numu_1", "numu_2", "numu_3", "cosmict_10", "numu_final")}; have = {k: (sha(Path(a.shipped) / "uboone/weights" / v["file"]) == v["sha256"]) if (Path(a.shipped) / "uboone/weights" / v["file"]).exists() else None for k, v in nm.items()}
-    rep["blocks"]["shipped_numu_files_match_shipped_inventory"] = have; assert all(v for v in have.values()), have
+    nm = {k: v for k, v in inv.items() if k in ("numu_1", "numu_2", "numu_3", "cosmict_10", "numu_final", "nue_final")}; have = {k: (sha(Path(a.shipped) / "uboone/weights" / v["file"]) == v["sha256"]) if (Path(a.shipped) / "uboone/weights" / v["file"]).exists() else None for k, v in nm.items()}
+    rep["blocks"]["shipped_files_match_shipped_inventory"] = have; assert all(v for k, v in have.items() if k != "nue_final"), have; assert have.get("nue_final") in (None, True), "XGB_nue_seed2_0923.xml present but its sha256 differs from the shipped inventory"
     release = wuc.UpstreamChain(rel_dirs); shp_numu = wuc.UpstreamChain([a.shipped], nue=False, sim_dqdx_scale=1.0)   # shipped weights ran UNPATCHED: k = 1.0 on simulation (CONVENTIONS section 9)
     try: shp_nue = wuc.UpstreamChain([a.shipped], numu=False, sim_dqdx_scale=1.0); shp_nue_err = None
     except Exception as e: shp_nue, shp_nue_err = None, type(e).__name__ + ": " + str(e).split(" not found along")[0]
@@ -129,6 +129,7 @@ def main():
                 sc = release.score(Cp, Op, kind="mc", key=key); J = sc.merge(Cr[key + OUTS], on=key, suffixes=("", "_chain"), validate="one_to_one"); blk.setdefault("V4_in_chain", {})[sample] = dict(candidates=int(len(J)), outputs={o: cmp_bits(J[o], J[o + "_chain"]) for o in OUTS})
                 # shipped route: production CAF stored (shipped) scores vs shipped numu closure with stored level-1 values
                 sh = shp_numu.score(Cp, Op, kind="mc", key=key, stored_l1=True); blk.setdefault("V4_shipped_numu", {})[sample] = cmp_bits(sh["numu_score"], Cp.set_index(key).loc[sh.set_index(key).index, "numu_score"].to_numpy())
+                if shp_nue is not None: shn = shp_nue.score(Cp, Op, kind="mc", key=key, stored_l1=True); blk.setdefault("V4_shipped_nue", {})[sample] = cmp_bits(shn["nue_score"], Cp.set_index(key).loc[shn.set_index(key).index, "nue_score"].to_numpy())
                 allr.append(Cp[key].assign(tree=tree))
                 # V5 identity: map to the EAF key through identity_map, 1:1, overlay set == candidate set (every candidate scored, placeholders included), raw features preserved
                 im = idm[(idm.tree == tree) & idm.file_id.isin(u.file_id)]; ev = im[["file_id", "entry", "run", "subrun", "event"]].drop_duplicates().rename(columns={"entry": "ev", "event": "evt"}); fm = pd.DataFrame(dict(file_id=sorted(u.file_id), file_index=range(len(u))))
