@@ -555,6 +555,9 @@ def validate_frozen_bundle(b: dict, cfg: dict | None = None) -> list[str]:
     tm = b.get("training_membership") or {}
     miss_sets = {"upstream_fit", "upstream_dev", "sp_fit", "sp_nested_val", "sp_outer_holdout", "dlvertex_train"} - set(tm.get("sets_covered") or [])
     if miss_sets: bad.append(f"training_membership.sets_covered lacks {sorted(miss_sets)}")
+    gi = tm.get("generator_independence") or {}
+    if not hexre.match(str(gi.get("verdict_table_sha256", ""))): bad.append("training_membership.generator_independence.verdict_table_sha256 is not a sha256")
+    for k in ("cv_statement", "duplicate_group_treatment"): need(f"training_membership.generator_independence.{k}", gi.get(k))
     for k in ("dlvertex_training_membership", "beam_off_upstream_training_files"): need(f"training_membership.{k}", tm.get(k))
     need("training_membership.manifests", tm.get("manifests")); need("training_membership.split_rule", tm.get("split_rule")); need("training_membership.beam_off_half_used_for_training", tm.get("beam_off_half_used_for_training"))
     if (b.get("validation") or {}).get("no_official_sample_used") is not True: bad.append("validation.no_official_sample_used must be true")

@@ -70,6 +70,11 @@ training_membership:                # needed for exact disjointness from the off
   nested_validation_report: ""
   sets_covered: []                  # must include upstream_fit, upstream_dev, sp_fit, sp_nested_val, sp_outer_holdout, dlvertex_train (or an explicit statement 'not available' per set)
   dlvertex_training_membership: "" # Snehadri's DL-vertex training samples (file list with sha256) or an explicit not-available statement
+  generator_independence:                 # official MC vs training samples (docs/analysis/UPSTREAM_EAF_GENERATOR_INDEPENDENCE_LOOKUP.md)
+    verdict_table_sha256: ""
+    exclusion_ledger_sha256: ""            # event-level ledger of confirmed matches (kept outside the public repository)
+    cv_statement: ""                      # how the official BNB CV overlap was settled (GEN seeds or an authorised truth comparison)
+    duplicate_group_treatment: ""         # approved handling of generator-identical duplicates inside the official samples
   beam_off_upstream_training_files: ""   # Xuyang's list of the beam-off files used for upstream training (the whole odd-run half is excluded regardless)
 validation:
   development_only_results: ""      # path / hash of the Aurora-side nested validation report

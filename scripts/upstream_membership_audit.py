@@ -66,7 +66,8 @@ def id_space_summary() -> pd.DataFrame:
     return A.merge(pd.DataFrame(ev), on=["production", "sample"], how="left")
 
 
-VERDICTS = ["CONFIRMED_IDENTICAL_FILE", "CONFIRMED_SHARED_GENERATOR_ANCESTRY", "CONFIRMED_GENERATOR_IDENTICAL_EVENTS", "SHARED_SEED_REQUIRES_VERIFICATION", "NUMERICAL_COLLISION_NO_ANCESTRY", "ESTABLISHED_DISJOINT", "UNDETERMINED_INDEPENDENCE"]
+VERDICTS = ["CONFIRMED_IDENTICAL_FILE", "CONFIRMED_SHARED_GENERATOR_ANCESTRY", "CONFIRMED_GENERATOR_IDENTICAL_EVENTS", "SHARED_SEED_REQUIRES_VERIFICATION", "NUMERICAL_COLLISION_NO_ANCESTRY", "ESTABLISHED_DISJOINT", "UNDETERMINED_INDEPENDENCE",
+            "ESTABLISHED_DISJOINT_BY_CONFIGURATION", "NO_PREDICTED_MATCH", "PREDICTED_ID_MATCH_NEEDS_TRUTH"]   # last three: assigned by upstream_gen_overlap_lookup.py from recovered production configurations and the predicted-ID lookup
 # Official sample -> documented generator seed namespace. EMPTY on purpose: neither SAM nor the production files record the generator seeds / NuRandomService offsets of the official productions, so
 # "different job ids and different run numbers" can never by itself establish independence. A sample is added here only with a written reference (production fcl / logs).
 OFFICIAL_SEED_NAMESPACE_DOCUMENTED: dict = {}

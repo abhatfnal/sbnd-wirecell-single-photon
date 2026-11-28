@@ -34,15 +34,16 @@
     "nue_chain_fingerprint": "3526cdeaf5c6a3fe7f83042d3a1bf130f0327f4d96902bc195e1794e68211410"
    }
   },
-  "shipped_numu_files_match_shipped_inventory": {
+  "shipped_files_match_shipped_inventory": {
    "numu_1": true,
    "numu_2": true,
    "numu_3": true,
    "cosmict_10": true,
-   "numu_final": true
+   "numu_final": true,
+   "nue_final": true
   },
-  "shipped_nue_final_available": false,
-  "shipped_nue_final_error": "FileNotFoundError: XGB_nue_seed2_0923.xml"
+  "shipped_nue_final_available": true,
+  "shipped_nue_final_error": null
  },
  "cases": [
   {
@@ -196,7 +197,18 @@
      "max_abs_diff": 0.0
     }
    },
-   "shipped_closure_nue": "BLOCKED: shipped XGB_nue_seed2_0923.xml (the 199 MB shipped nu_e final model) is not in wire-cell-data@99c6497f and not on EAF",
+   "shipped_closure_nue": {
+    "ship_nue_score": {
+     "n": 451,
+     "exact": 451,
+     "max_abs_diff": 0.0
+    },
+    "stored_nue_score": {
+     "n": 451,
+     "exact": 451,
+     "max_abs_diff": 0.0
+    }
+   },
    "standalone_xgboost_vs_chain": {
     "numu_1_score": {
      "n_bit_differ": 227,
@@ -481,7 +493,18 @@
      "max_abs_diff": 0.0
     }
    },
-   "shipped_closure_nue": "BLOCKED: shipped XGB_nue_seed2_0923.xml (the 199 MB shipped nu_e final model) is not in wire-cell-data@99c6497f and not on EAF",
+   "shipped_closure_nue": {
+    "ship_nue_score": {
+     "n": 555,
+     "exact": 555,
+     "max_abs_diff": 0.0
+    },
+    "stored_nue_score": {
+     "n": 555,
+     "exact": 555,
+     "max_abs_diff": 0.0
+    }
+   },
    "standalone_xgboost_vs_chain": {
     "numu_1_score": {
      "n_bit_differ": 187,
@@ -766,7 +789,18 @@
      "max_abs_diff": 0.0
     }
    },
-   "shipped_closure_nue": "BLOCKED: shipped XGB_nue_seed2_0923.xml (the 199 MB shipped nu_e final model) is not in wire-cell-data@99c6497f and not on EAF",
+   "shipped_closure_nue": {
+    "ship_nue_score": {
+     "n": 488,
+     "exact": 488,
+     "max_abs_diff": 0.0
+    },
+    "stored_nue_score": {
+     "n": 488,
+     "exact": 488,
+     "max_abs_diff": 0.0
+    }
+   },
    "standalone_xgboost_vs_chain": {
     "numu_1_score": {
      "n_bit_differ": 231,
@@ -1029,7 +1063,18 @@
      "max_abs_diff": 0.0
     }
    },
-   "shipped_closure_nue": "BLOCKED: shipped XGB_nue_seed2_0923.xml (the 199 MB shipped nu_e final model) is not in wire-cell-data@99c6497f and not on EAF",
+   "shipped_closure_nue": {
+    "ship_nue_score": {
+     "n": 281,
+     "exact": 281,
+     "max_abs_diff": 0.0
+    },
+    "stored_nue_score": {
+     "n": 281,
+     "exact": 281,
+     "max_abs_diff": 0.0
+    }
+   },
    "standalone_xgboost_vs_chain": {
     "numu_1_score": {
      "n_bit_differ": 95,
@@ -1314,7 +1359,18 @@
      "max_abs_diff": 0.0
     }
    },
-   "shipped_closure_nue": "BLOCKED: shipped XGB_nue_seed2_0923.xml (the 199 MB shipped nu_e final model) is not in wire-cell-data@99c6497f and not on EAF",
+   "shipped_closure_nue": {
+    "ship_nue_score": {
+     "n": 451,
+     "exact": 451,
+     "max_abs_diff": 0.0
+    },
+    "stored_nue_score": {
+     "n": 451,
+     "exact": 451,
+     "max_abs_diff": 0.0
+    }
+   },
    "standalone_xgboost_vs_chain": {
     "numu_1_score": {
      "n_bit_differ": 217,
@@ -1599,7 +1655,18 @@
      "max_abs_diff": 0.0
     }
    },
-   "shipped_closure_nue": "BLOCKED: shipped XGB_nue_seed2_0923.xml (the 199 MB shipped nu_e final model) is not in wire-cell-data@99c6497f and not on EAF",
+   "shipped_closure_nue": {
+    "ship_nue_score": {
+     "n": 555,
+     "exact": 555,
+     "max_abs_diff": 0.0
+    },
+    "stored_nue_score": {
+     "n": 555,
+     "exact": 555,
+     "max_abs_diff": 0.0
+    }
+   },
    "standalone_xgboost_vs_chain": {
     "numu_1_score": {
      "n_bit_differ": 204,
@@ -1884,7 +1951,18 @@
      "max_abs_diff": 0.0
     }
    },
-   "shipped_closure_nue": "BLOCKED: shipped XGB_nue_seed2_0923.xml (the 199 MB shipped nu_e final model) is not in wire-cell-data@99c6497f and not on EAF",
+   "shipped_closure_nue": {
+    "ship_nue_score": {
+     "n": 487,
+     "exact": 487,
+     "max_abs_diff": 0.0
+    },
+    "stored_nue_score": {
+     "n": 487,
+     "exact": 487,
+     "max_abs_diff": 0.0
+    }
+   },
    "standalone_xgboost_vs_chain": {
     "numu_1_score": {
      "n_bit_differ": 229,
@@ -2147,7 +2225,18 @@
      "max_abs_diff": 0.0
     }
    },
-   "shipped_closure_nue": "BLOCKED: shipped XGB_nue_seed2_0923.xml (the 199 MB shipped nu_e final model) is not in wire-cell-data@99c6497f and not on EAF",
+   "shipped_closure_nue": {
+    "ship_nue_score": {
+     "n": 274,
+     "exact": 274,
+     "max_abs_diff": 0.0
+    },
+    "stored_nue_score": {
+     "n": 274,
+     "exact": 274,
+     "max_abs_diff": 0.0
+    }
+   },
    "standalone_xgboost_vs_chain": {
     "numu_1_score": {
      "n_bit_differ": 91,
@@ -2702,6 +2791,23 @@
     }
    },
    "V4_shipped_numu": {
+    "ncdr": {
+     "n": 10,
+     "exact": 10,
+     "max_abs_diff": 0.0
+    },
+    "bnb": {
+     "n": 86,
+     "exact": 86,
+     "max_abs_diff": 0.0
+    },
+    "nuecc": {
+     "n": 32,
+     "exact": 32,
+     "max_abs_diff": 0.0
+    }
+   },
+   "V4_shipped_nue": {
     "ncdr": {
      "n": 10,
      "exact": 10,
@@ -3359,6 +3465,23 @@
     }
    },
    "V4_shipped_numu": {
+    "ncdr": {
+     "n": 10,
+     "exact": 10,
+     "max_abs_diff": 0.0
+    },
+    "bnb": {
+     "n": 86,
+     "exact": 86,
+     "max_abs_diff": 0.0
+    },
+    "nuecc": {
+     "n": 32,
+     "exact": 32,
+     "max_abs_diff": 0.0
+    }
+   },
+   "V4_shipped_nue": {
     "ncdr": {
      "n": 10,
      "exact": 10,

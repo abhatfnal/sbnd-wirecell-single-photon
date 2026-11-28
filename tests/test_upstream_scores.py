@@ -25,7 +25,7 @@ def test_config_pins_the_defaults_and_is_unauthorised():
     assert CFG["simulation_correction"]["k"] == 1.071 and CFG["simulation_correction"]["update_flag1"] is True
     g = CFG["evaluation_guard"]
     assert g["authorized"] is False and not any(str(g[k]).strip() for k in ("approved_by", "approved_date", "frozen_model_bundle_sha256", "selection_manifest_sha256"))
-    assert CFG["fixtures"] == ["upstream_r4_dev_fixture_v1"] and CFG["applicability"]["old_fg1"]["applicable"] is False and CFG["applicability"]["nov16"]["applicable"] is True
+    assert CFG["fixtures"] == ["upstream_r4_dev_fixture_v1", "upstream_r4_dev_fixture_v1_thresholds_v1"] and CFG["applicability"]["old_fg1"]["applicable"] is False and CFG["applicability"]["nov16"]["applicable"] is True
 
 
 def test_every_registered_sample_is_refused():
@@ -63,7 +63,7 @@ def test_sp_dependency_map_matches_committed_input_tables():
 def test_no_scores_or_overlays_of_official_samples_in_the_repo():
     bad = [p for p in (REPO / "tables").rglob("*") if p.is_file() and ("overlay" in p.name.lower() or p.name.startswith("up_") or "upstream_scores" in p.name)]
     assert not bad, bad
-    allowed = {"release_audit.json", "release_file_hashes.csv", "required_inputs.csv", "baseline_artifact_hashes.csv", "schema_audit_branches.csv", "schema_audit_summary.json", "sample_applicability.csv", "official_id_space_summary.csv", "beam_off_membership_ledger.csv", "membership_audit_result.csv", "fixture_closure_report.json", "membership_audit_summary.json", "official_vs_aurora_membership.csv", "generator_provenance_facts.csv", "beam_off_exposure_ledger_by_partition.csv"}
+    allowed = {"release_audit.json", "release_file_hashes.csv", "required_inputs.csv", "baseline_artifact_hashes.csv", "schema_audit_branches.csv", "schema_audit_summary.json", "sample_applicability.csv", "official_id_space_summary.csv", "beam_off_membership_ledger.csv", "membership_audit_result.csv", "fixture_closure_report.json", "membership_audit_summary.json", "official_vs_aurora_membership.csv", "generator_provenance_facts.csv", "beam_off_exposure_ledger_by_partition.csv", "sp_decision_closure_report.json", "gen_overlap_lookup_summary.json", "official_independence_verdicts_v2.csv"}
     assert {p.name for p in (REPO / "tables/upstream_release").iterdir()} <= allowed        # metadata / provenance only: no score table of any sample
 
 
@@ -261,7 +261,7 @@ def test_bundle_template_is_incomplete_by_design_and_a_complete_one_passes():
     t["deployment_route"].update(route="R2", r2_evidence=dict(final_domain_closure_report_sha256=h, final_domain_closure_exact=True))
     t["beam_off_normalization"].update(even_run_exposure_ledger_sha256=h, counter_convention="gates", live_time_treatment="x", run_coverage_statement="y", approved_by="Z")
     t["selection_manifest"].update(file="s", sha256=h, candidate_policy="any", fiducial_volume="box", signal_definition="d", topology_definition="t")
-    t["training_membership"].update(manifests=[{"sample": "x"}], split_rule="r", beam_off_half_used_for_training="odd", sets_covered=["upstream_fit", "upstream_dev", "sp_fit", "sp_nested_val", "sp_outer_holdout", "dlvertex_train"], dlvertex_training_membership="d", beam_off_upstream_training_files="b")
+    t["training_membership"]["generator_independence"].update(verdict_table_sha256=h, exclusion_ledger_sha256=h, cv_statement="s", duplicate_group_treatment="d"); t["training_membership"].update(manifests=[{"sample": "x"}], split_rule="r", beam_off_half_used_for_training="odd", sets_covered=["upstream_fit", "upstream_dev", "sp_fit", "sp_nested_val", "sp_outer_holdout", "dlvertex_train"], dlvertex_training_membership="d", beam_off_upstream_training_files="b")
     assert US.validate_frozen_bundle(t, CFG) == []
     r1 = yaml.safe_load(yaml.safe_dump(t)); r1["deployment_route"].update(route="R1", r1_evidence=dict(job_manifest_sha256="x", all_sim_jobs_release_weights=True, all_sim_jobs_k_1p071=False, no_data_job_corrected=True, sites=["aurora"]))
     pr1 = US.validate_frozen_bundle(r1, CFG); assert any("job_manifest_sha256" in q for q in pr1) and any("all_sim_jobs_k_1p071" in q for q in pr1) and any("both production sites" in q for q in pr1)
@@ -428,3 +428,29 @@ def test_beam_off_partition_ledger_and_provenance_facts_are_recorded():
     assert not [c for c in g.columns if "scale" in c.lower() or "factor" in c.lower() and c != "note"]
     f = pd.read_csv(REPO / "tables/upstream_release/generator_provenance_facts.csv"); assert f.source.str.contains("SAM parentage").any() and f.source.str.contains("seed policy").any() and f.source.str.contains("Hypothetical").any()
     assert "NOT a finding" in f[f.source.str.contains("Hypothetical")].source.iloc[0]
+
+
+def test_gen_overlap_lookup_logic_on_synthetic_ids():
+    import importlib.util
+    sp = importlib.util.spec_from_file_location("gl", REPO / "scripts/upstream_gen_overlap_lookup.py"); gl = importlib.util.module_from_spec(sp); sp.loader.exec_module(gl)
+    ev = pd.DataFrame(dict(file_index=[0, 0, 1], run=[271, 271, 300], subrun=[16, 16, 5], event=[701, 879, 12], uuid=["aaaa-1111-2222-3333", "aaaa-1111-2222-3333", "bbbb-1111-2222-3333"]))
+    streams = {"ncdeltarad": dict(events=ev, files=pd.DataFrame(dict(file_index=[0, 1], name=["a", "b"], uuid=["aaaa-1111-2222-3333", "bbbb-1111-2222-3333"]))), "nuecc": dict(events=ev.iloc[:0], files=pd.DataFrame(dict(file_index=[], name=[], uuid=[])))}
+    rows = pd.DataFrame(dict(filter_uuid=["aaaa-1111-2222-3333", "aaaa-1111-2222-3333", "cccc-1111-2222-3333", None, "bbbb-1111-2222-3333"], official_run=[271, 271, 271, 271, 271], official_subrun=[16, 16, 16, 16, 16], official_event=[879, 5, 879, 879, 879]))
+    r = gl.lookup(rows, streams)
+    assert r.ncdeltarad_file_in_list.tolist() == [True, True, False, False, True] and r.ncdeltarad_id_in_file.tolist() == [True, False, False, False, False]           # file identity AND ID are both required
+    assert r.ncdeltarad_id_anywhere_n.tolist() == [1, 0, 1, 1, 1] and r.nuecc_id_in_file.sum() == 0                                                                     # an ID found in ANOTHER file is not a match
+    dup = pd.DataFrame(dict(seed_generator=[7, 7, 9], seed_master=[1, 2, 3], filter_uuid=["aaaa-1111-2222-3333", "bbbb-1111-2222-3333", "aaaa-1111-2222-3333"], firstRun=[271, 300, 271], firstSubRun=[16, 5, 16], firstEvent=[701, 12, 701], nevts=[2, 2, 1]))
+    d = gl.internal_duplicates(dup, streams)["ncdeltarad"]; assert d["clusters"] == 1 and d["excess_events"] == 1 and d["events_in_clusters"] == 2 and d["max_cluster_size"] == 2 and d["clusters_same_master_seed"] == 0
+
+
+def test_committed_closure_and_lookup_reports():
+    T = REPO / "tables/upstream_release"
+    sp = json.loads((T / "sp_decision_closure_report.json").read_text()); assert sp["checker_on_EAF_predictions"]["ok"] and sp["checker_on_EAF_predictions"]["decisions"] == 95580 and sp["checker_on_EAF_predictions"]["rows"] == 2124 and not sp["checker_on_EAF_predictions"]["mismatching"]
+    assert sp["sensitivity"]["score_equals_threshold_decisions"] == 20 and sp["sensitivity"]["decisions_changed_by_ge_instead_of_gt"] == 20 and sp["sensitivity"]["decisions_changed_by_float32_rounded_thresholds"] == 0
+    a = sp["score_agreement_with_reference"]; assert a["devA_on_A"]["bit_equal"] == a["devA_on_A"]["values"] and a["devD_on_D"]["bit_equal"] == a["devD_on_D"]["values"] and a["legacy_xml_on_A"]["n_abs_diff_gt_1e12"] == 0
+    fc = json.loads((T / "fixture_closure_report.json").read_text()); assert fc["blocks"]["shipped_nue_final_available"] is True and all(v["exact"] == v["n"] for c in fc["cases"] for v in c["shipped_closure_nue"].values())
+    lk = json.loads((T / "gen_overlap_lookup_summary.json").read_text()); m = lk["predicted_id_matches_in_official_samples"]
+    assert m["ncdeltarad"]["predicted_id_events_present_in_that_file"] == 0 and m["nuecc"]["predicted_id_events_present_in_that_file"] == 3 and lk["seed_collisions_between_generation_jobs"]["job_pairs"] == 1046
+    v = pd.read_csv(T / "official_independence_verdicts_v2.csv"); cv = v[v.official_sample.str.startswith("bnb_cv") & v.compared_with.eq("Aurora BNB")].verdict.iloc[0]; assert cv == "UNDETERMINED_INDEPENDENCE"
+    assert not v.basis.str.contains("job id differ|names differ", case=False).any()                                  # no verdict rests on names / job ids alone
+    assert not any(p.name.endswith(".parquet") for p in T.iterdir())                                                  # the event-level ledger lives outside the repository

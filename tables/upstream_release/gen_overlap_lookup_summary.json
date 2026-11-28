@@ -1,0 +1,103 @@
+{
+ "label": "PREDICTED event-identity lookup, bookkeeping only; a predicted match is NOT a confirmed generator-identical event (needs truth-content comparison)",
+ "seed_collisions_between_generation_jobs": {
+  "job_pairs": 1046,
+  "our_gen_jobs": 1043,
+  "official_filter_subruns": 941,
+  "same_master_seed": 626,
+  "our_events_in_matched_jobs": 2851,
+  "by_official_production": {
+   "ex4096_3": 1340,
+   "ex4096_2": 1294,
+   "ffg2048_3": 217
+  },
+  "official_status_construction_only": 57
+ },
+ "predicted_id_matches_in_official_samples": {
+  "ncdeltarad": {
+   "rows_with_filter_uuid": 2639,
+   "rows_whose_filter_file_is_in_the_evaluation_list": 971,
+   "distinct_filter_files_in_list": 354,
+   "predicted_id_events_present_in_that_file": 0,
+   "distinct_official_events": 0,
+   "full_gen_identical": 0,
+   "generator_only": 0,
+   "rows_id_present_in_some_file_but_not_the_named_one": 0,
+   "pilot_rows_nonunique_id": 219,
+   "pilot_rows_with_file_in_list": 0
+  },
+  "nuecc": {
+   "rows_with_filter_uuid": 2639,
+   "rows_whose_filter_file_is_in_the_evaluation_list": 1247,
+   "distinct_filter_files_in_list": 455,
+   "predicted_id_events_present_in_that_file": 3,
+   "distinct_official_events": 3,
+   "full_gen_identical": 3,
+   "generator_only": 0,
+   "rows_id_present_in_some_file_but_not_the_named_one": 1,
+   "pilot_rows_nonunique_id": 219,
+   "pilot_rows_with_file_in_list": 0
+  }
+ },
+ "roles_of_our_events_with_a_predicted_match": {
+  "rows": 3,
+  "events": 3,
+  "sp_preselected": 3,
+  "sp_fit": 2,
+  "sp_nested_validation": 0,
+  "sp_nested_test": 1,
+  "sp_outer_holdout": 1,
+  "in_any_sp_dataset": 3,
+  "upstream_numu_fit": 2,
+  "upstream_numu_early_stop": 1,
+  "upstream_nue_fit": 0,
+  "upstream_nue_early_stop": 0,
+  "dl_vertex_units_shared": 3,
+  "note": "columns sp_*, upstream_*, dl_* are those of OUR Aurora BNB event; a match with a role means that event (generated with the same GENIE interaction) was used in that role, NOT that the official event itself was"
+ },
+ "official_internal_duplicates_predicted": {
+  "ncdeltarad": {
+   "events_present": 65,
+   "clusters": 20,
+   "events_in_clusters": 40,
+   "excess_events": 20,
+   "clusters_same_master_seed": 14,
+   "max_cluster_size": 2
+  },
+  "nuecc": {
+   "events_present": 517,
+   "clusters": 117,
+   "events_in_clusters": 234,
+   "excess_events": 117,
+   "clusters_same_master_seed": 74,
+   "max_cluster_size": 2
+  }
+ },
+ "official_internal_duplicate_jobs": {
+  "jobs": 12246,
+  "seed_groups": 6118
+ },
+ "not_confirmable_from_bookkeeping": {
+  "rows_without_filter_uuid": 240,
+  "rows_with_predicted_match_needing_truth_confirmation": 3,
+  "cv_overlap": "UNDETERMINED: official CV GEN-stage seeds were not retained; only a truth-content comparison or other provenance could settle it"
+ },
+ "sanity_of_predicted_ids": {
+  "ncdeltarad": {
+   "rows_with_file_in_list": 971,
+   "predicted_run_and_subrun_exist_in_that_file": 953,
+   "predicted_event_number_within_file_event_range": 539
+  },
+  "nuecc": {
+   "rows_with_file_in_list": 1247,
+   "predicted_run_and_subrun_exist_in_that_file": 1247,
+   "predicted_event_number_within_file_event_range": 1123
+  }
+ },
+ "aurora_truth_positive_candidates": {
+  "rows": 14,
+  "ncdelta_1g": 3,
+  "cc_nue": 11,
+  "with_predicted_id_in_official_file": 3
+ }
+}

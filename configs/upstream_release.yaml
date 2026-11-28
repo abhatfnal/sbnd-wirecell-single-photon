@@ -44,7 +44,7 @@ scoring_backend:                     # HOW scores are computed. The numerical re
     aurora_commit: 8178610            # bundle files identical at tip dd3bb5b
     bundle_fingerprint: 976614411c847041139eacd50ca8ffba54d50eb1083359fe73167e8fe4ad0c9e
     canonical_release_inventory_fingerprint: 1d48baed0b3d386b3848c20829099b736f42d6020456f4ea60dd4dbbf60c1f9f     # 57 unique manifest-listed model files (sorted `releases/<path> <sha256>` lines)
-    status: "REGISTERED 2026-11-28; closed on the development fixture upstream_r4_dev_fixture_v1 (tables/upstream_release/fixture_closure_report.json); shipped nu_e final closure pending (XGB_nue_seed2_0923.xml unavailable on EAF)"
+    status: "REGISTERED 2026-11-28; closed on the development fixture upstream_r4_dev_fixture_v1 (tables/upstream_release/fixture_closure_report.json); shipped nu_e final closure COMPLETED 2026-11-28 (XGB_nue_seed2_0923.xml, sha256 6199d202...edd2, linked untracked into the wire-cell-data 99c6497f clone) and SP cut-decision closure completed (tables/upstream_release/sp_decision_closure_report.json)"
   shipped_weights_env: SP_SHIPPED_WIRECELL_DATA      # directory holding uboone/weights of wire-cell-data 99c6497f (numu_tagger3 and the shipped closure resolve there)
   cross_check_only: [xgboost_standalone]   # release/score_release.py arithmetic: differs from the toolkit on ~1 % of candidates, up to 0.4 score units. Never a production overlay, never an SP input.
 score_origins:                       # the four kinds of upstream-score information; an SP feature frame may use exactly ONE origin per upstream score family
@@ -75,6 +75,7 @@ evaluation_guard:
 # (the Aurora isolated training/development samples stay on Aurora). Synthetic unit-test tables are not registered samples and need no entry.
 fixtures:                            # explicitly designated NON-evaluation fixtures (name -> authorisation); the fixture CONTENT is never committed
   - upstream_r4_dev_fixture_v1       # "DEVELOPMENT fixture authorized by Avinay Bhat on 2026-11-28 (Aurora development samples NC Delta / BNB / nu_e CC and the permitted odd-run beam-off TRAINING half only). Not an evaluation sample."
+  - upstream_r4_dev_fixture_v1_thresholds_v1   # "Avinay Bhat, 2026-11-28: compact fixture extension with the existing documented domain-A / domain-D development cut vectors; no new thresholds, no operating point; technical equivalence only" (HISTORICAL development thresholds, DEV_DO_NOT_DEPLOY models)
 # Routes for the FINAL production (not yet defined; add an entry under `applicability` ONLY when the production, its tree and its vertex configuration are frozen AND technically validated):
 #   R1: the production already books the released models -> consume the stored scores after verifying `stored_scores.released_models_booked: true` and the hashes of the booked chain weights == tables/upstream_release/release_file_hashes.csv (chain: roles)
 #   R2: the production stores other scores -> regenerate offline with the validated toolkit-equivalent scorer after confirming applicability (Xuyang's written statement for that production)
