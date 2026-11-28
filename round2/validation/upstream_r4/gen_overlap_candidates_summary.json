@@ -1,0 +1,27 @@
+{
+ "label": "POSSIBLE GENERATOR-IDENTICAL EVENTS, Aurora BNB training vs official May 2026 EX GEN (seed cross-match) -- EAF to check membership in the official evaluation lists; nothing official was opened here -- PUBLIC AGGREGATE (event-level rows only in the restricted package)",
+ "matched_gen_jobs": 1043,
+ "our_events_in_matched_jobs": 2851,
+ "our_events_within_common_stream": 2851,
+ "our_events_full_gen_identical": 1725,
+ "our_events_with_sp_candidates": 1374,
+ "by_official_production": {
+  "EX_B": 1340,
+  "EX_A": 1294,
+  "PILOT": 217
+ },
+ "official_subruns_with_stream_reco1": {
+  "ncdeltarad": 896,
+  "nuecc": 822
+ },
+ "official_subruns_matched": 1026,
+ "caveat": "truth here is the SP candidate partner of OUR event; the official filters act on every MC neutrino of the event and use their own definitions (NCDeltaRadiative module, sbnd_ccnue_filter), so EAF should check every predicted official ID of the matched jobs, not only the truth-positive rows",
+ "truth_positive_candidates": {
+  "ncdelta_1g": 3,
+  "cc_nue": 11,
+  "ncdelta_1g_in_subruns_with_stream_file": 2,
+  "cc_nue_in_subruns_with_stream_file": 8,
+  "ncdelta_1g_sp_fit_rows_with_stream_file": 1,
+  "provisional": "candidate-level truth only; NOT an upper bound on the overlap with the official evaluation samples until EAF completes the full predicted-ID membership lookup"
+ }
+}

@@ -103,3 +103,41 @@ def test_final_campaign_template_carries_no_assumed_values():
     up = t.get('upstream') or {}
     for k in ('numu_model_fingerprint', 'nue_l1_fingerprints'):
         assert up.get(k) in (None, '', [], {})
+
+
+def _load_tool(name):
+    spec = importlib.util.spec_from_file_location(name, os.path.join(ROUND2, 'tools', name + '.py'))
+    mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+    return mod
+
+
+def test_sp_decision_checker_strict_ties_and_negative_control(tmp_path, monkeypatch):
+    """check_sp_decisions_fixture: strictly greater, a tie fails, -inf / -999 fail, a null threshold is no cut, and a threshold
+    moved below a tied score is caught (the negative control of the threshold extension)."""
+    ck = _load_tool('check_sp_decisions_fixture')
+    key = dict(sample=['s'] * 4, file_id=['f'] * 4, run=[1] * 4, subrun=[1] * 4, event=[1, 2, 3, 4], cand=[0] * 4)
+    P = pd.DataFrame(dict(key, **{'%s_devA_on_A' % m: np.array([2.5, 2.5, -np.inf, 3.0], np.float32) for m in ck.ORDER}))
+    thr = {'numu': 2.5, 'other': None, 'ncpi0': 1.0, 'nue': 1.0}
+    vec = dict(mode='m', name='V', thresholds=thr, thresholds_hex={m: (None if t is None else float(t).hex()) for m, t in thr.items()},
+               score_columns={m: '%s_devA_on_A' % m for m in ck.ORDER})
+    got = ck.decide(P, vec)
+    assert got['pass_numu'].tolist() == [False, False, False, True]         # tie fails, -inf fails
+    assert got['pass_other'].tolist() == [True, True, False, True]          # no cut, but -inf still fails
+    assert got['pass_joint'].tolist() == [False, False, False, True]
+    d = tmp_path / 'ext'; c = d / 'mc' / 'cases' / 's' / 'm'; c.mkdir(parents=True)
+    fx = tmp_path / 'fix'; fc = fx / 'mc' / 'cases' / 's' / 'm'; fc.mkdir(parents=True)
+    E = pd.DataFrame(key); E['role'] = 'test'
+    for k, v in got.items():
+        E['V__' + k] = v
+    E.to_parquet(c / 'expected_decisions.parquet'); P.to_parquet(fc / 'sp_predictions.parquet')
+    cv = dict(name='x', fixture='y', vectors={'m__V': vec}, cases=[dict(dir='mc/cases/s/m', part='mc', mode='m')])
+    json.dump(cv, open(d / 'cut_vectors_v1.json', 'w'))
+    monkeypatch.setattr(sys, 'argv', ['x', str(d), str(fx)])
+    with pytest.raises(SystemExit) as e:
+        ck.main()
+    assert e.value.code == 0
+    vec['thresholds']['numu'] = 2.5 - 1e-9; vec['thresholds_hex']['numu'] = (2.5 - 1e-9).hex()
+    json.dump(cv, open(d / 'cut_vectors_v1.json', 'w'))
+    with pytest.raises(SystemExit) as e:
+        ck.main()
+    assert e.value.code == 1

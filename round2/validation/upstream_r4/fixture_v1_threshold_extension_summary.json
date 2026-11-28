@@ -1,0 +1,913 @@
+{
+ "name": "upstream_r4_dev_fixture_v1_thresholds_v1",
+ "label": "HISTORICAL DEVELOPMENT THRESHOLDS FOR TECHNICAL EQUIVALENCE ONLY -- not an operating point, not a freeze, not for tuning, choosing or evaluating anything; DEV_DO_NOT_DEPLOY models",
+ "fixture": "upstream_r4_dev_fixture_v1",
+ "repository": {
+  "branch": "round2/sp-bdt-wcl1116-upstream-r4-integration-20261128",
+  "head": "dd3bb5bc5d5cd18fc1396f9398a404ffb9b1b6d4"
+ },
+ "vectors": {
+  "dv2_split_move__A_LEGACY_HISTORICAL": {
+   "thresholds": {
+    "numu": 0.4,
+    "other": 0.2,
+    "ncpi0": -0.05,
+    "nue": -1.0
+   },
+   "score_columns": {
+    "numu": "numu_legacy_xml_on_A",
+    "other": "other_legacy_xml_on_A",
+    "ncpi0": "ncpi0_legacy_xml_on_A",
+    "nue": "nue_legacy_xml_on_A"
+   },
+   "comparison": "P1 (inherited XMLs, historical cuts)",
+   "documented_reference": {
+    "nval": {
+     "ncdr_signal": {
+      "k": 405,
+      "n": 1494,
+      "rate": 0.2710843373493976
+     },
+     "bnb_background": {
+      "k": 48,
+      "n": 6424,
+      "rate": 0.007471980074719801
+     }
+    },
+    "holdout": {
+     "ncdr_signal": {
+      "k": 2036,
+      "n": 7507,
+      "rate": 0.2712135340349008
+     },
+     "bnb_background": {
+      "k": 314,
+      "n": 31464,
+      "rate": 0.009979659293160437
+     }
+    }
+   }
+  },
+  "dv2_split_move__A_DEV_FIXED": {
+   "thresholds": {
+    "numu": 0.5555963814258575,
+    "other": 1.8925377130508423,
+    "ncpi0": 2.5045090913772583,
+    "nue": -1.452397108078003
+   },
+   "score_columns": {
+    "numu": "numu_devA_on_A",
+    "other": "other_devA_on_A",
+    "ncpi0": "ncpi0_devA_on_A",
+    "nue": "nue_devA_on_A"
+   },
+   "comparison": "P1 / P2 point A (identical to A_DEV_RETRAINED_MATCHED)",
+   "documented_reference": {
+    "nval": {
+     "ncdr_signal": {
+      "k": 657,
+      "n": 1494,
+      "rate": 0.4397590361445783
+     },
+     "bnb_background": {
+      "k": 50,
+      "n": 6424,
+      "rate": 0.007783312577833126
+     }
+    },
+    "holdout": {
+     "ncdr_signal": {
+      "k": 3217,
+      "n": 7507,
+      "rate": 0.4285333688557347
+     },
+     "bnb_background": {
+      "k": 262,
+      "n": 31464,
+      "rate": 0.00832697686244597
+     }
+    }
+   }
+  },
+  "dv2_split_move__D_DEV_RETRAINED_MATCHED": {
+   "thresholds": {
+    "numu": 0.7768206298351288,
+    "other": 1.9898220300674438,
+    "ncpi0": 2.4989707469940186,
+    "nue": -1.452397108078003
+   },
+   "score_columns": {
+    "numu": "numu_devD_on_D",
+    "other": "other_devD_on_D",
+    "ncpi0": "ncpi0_devD_on_D",
+    "nue": "nue_devD_on_D"
+   },
+   "comparison": "P2 (each SP model retrained in its domain at the domain-A per-model signal efficiency; SP nue = the domain-A model)",
+   "documented_reference": {
+    "nval": {
+     "ncdr_signal": {
+      "k": 629,
+      "n": 1494,
+      "rate": 0.4210174029451138
+     },
+     "bnb_background": {
+      "k": 45,
+      "n": 6424,
+      "rate": 0.0070049813200498134
+     }
+    },
+    "holdout": {
+     "ncdr_signal": {
+      "k": 3152,
+      "n": 7507,
+      "rate": 0.419874783535367
+     },
+     "bnb_background": {
+      "k": 262,
+      "n": 31464,
+      "rate": 0.00832697686244597
+     }
+    }
+   }
+  },
+  "dv2_split_move__A_FRONT_0.780pct": {
+   "thresholds": {
+    "numu": 2.673086166381836,
+    "other": 2.3134812116622925,
+    "ncpi0": 1.7457136511802673,
+    "nue": -4.089333772659302
+   },
+   "score_columns": {
+    "numu": "numu_devA_on_A",
+    "other": "other_devA_on_A",
+    "ncpi0": "ncpi0_devA_on_A",
+    "nue": "nue_devA_on_A"
+   },
+   "comparison": "P3 grid maximum on NESTED VALIDATION at BNB acceptance <= 0.780 % (an optimization diagnostic of the development study)",
+   "documented_reference": {
+    "nval": {
+     "ncdr_signal": {
+      "k": 720,
+      "n": 1494,
+      "rate": 0.4819277108433735
+     },
+     "bnb_background": {
+      "k": 50,
+      "n": 6424,
+      "rate": 0.007783312577833126
+     }
+    },
+    "holdout": {
+     "ncdr_signal": {
+      "k": 3530,
+      "n": 7507,
+      "rate": 0.47022778739842813
+     },
+     "bnb_background": {
+      "k": 253,
+      "n": 31464,
+      "rate": 0.00804093567251462
+     }
+    }
+   }
+  },
+  "dv2_split_move__A_FRONT_0.778pct": {
+   "thresholds": {
+    "numu": 2.673086166381836,
+    "other": 2.3134812116622925,
+    "ncpi0": 1.7457136511802673,
+    "nue": -3.136610269546509
+   },
+   "score_columns": {
+    "numu": "numu_devA_on_A",
+    "other": "other_devA_on_A",
+    "ncpi0": "ncpi0_devA_on_A",
+    "nue": "nue_devA_on_A"
+   },
+   "comparison": "P3 grid maximum on NESTED VALIDATION at BNB acceptance <= 0.778 % (an optimization diagnostic of the development study)",
+   "documented_reference": {
+    "nval": {
+     "ncdr_signal": {
+      "k": 717,
+      "n": 1494,
+      "rate": 0.4799196787148594
+     },
+     "bnb_background": {
+      "k": 49,
+      "n": 6424,
+      "rate": 0.007627646326276463
+     }
+    },
+    "holdout": {
+     "ncdr_signal": {
+      "k": 3515,
+      "n": 7507,
+      "rate": 0.46822965232449715
+     },
+     "bnb_background": {
+      "k": 243,
+      "n": 31464,
+      "rate": 0.007723112128146453
+     }
+    }
+   }
+  },
+  "dv2_split_move__A_FRONT_0.700pct": {
+   "thresholds": {
+    "numu": 2.673086166381836,
+    "other": 2.3134812116622925,
+    "ncpi0": 1.7457136511802673,
+    "nue": -0.7436924278736115
+   },
+   "score_columns": {
+    "numu": "numu_devA_on_A",
+    "other": "other_devA_on_A",
+    "ncpi0": "ncpi0_devA_on_A",
+    "nue": "nue_devA_on_A"
+   },
+   "comparison": "P3 grid maximum on NESTED VALIDATION at BNB acceptance <= 0.700 % (an optimization diagnostic of the development study)",
+   "documented_reference": {
+    "nval": {
+     "ncdr_signal": {
+      "k": 679,
+      "n": 1494,
+      "rate": 0.4544846050870147
+     },
+     "bnb_background": {
+      "k": 44,
+      "n": 6424,
+      "rate": 0.00684931506849315
+     }
+    },
+    "holdout": {
+     "ncdr_signal": {
+      "k": 3267,
+      "n": 7507,
+      "rate": 0.4351938191021713
+     },
+     "bnb_background": {
+      "k": 219,
+      "n": 31464,
+      "rate": 0.006960335621662853
+     }
+    }
+   }
+  },
+  "dv2_split_move__D_FRONT_0.780pct": {
+   "thresholds": {
+    "numu": 2.002392530441284,
+    "other": 2.3861650228500366,
+    "ncpi0": 1.819381058216095,
+    "nue": -4.089333772659302
+   },
+   "score_columns": {
+    "numu": "numu_devD_on_D",
+    "other": "other_devD_on_D",
+    "ncpi0": "ncpi0_devD_on_D",
+    "nue": "nue_devD_on_D"
+   },
+   "comparison": "P3 grid maximum on NESTED VALIDATION at BNB acceptance <= 0.780 % (an optimization diagnostic of the development study)",
+   "documented_reference": {
+    "nval": {
+     "ncdr_signal": {
+      "k": 728,
+      "n": 1494,
+      "rate": 0.48728246318607765
+     },
+     "bnb_background": {
+      "k": 49,
+      "n": 6424,
+      "rate": 0.007627646326276463
+     }
+    },
+    "holdout": {
+     "ncdr_signal": {
+      "k": 3614,
+      "n": 7507,
+      "rate": 0.4814173438124417
+     },
+     "bnb_background": {
+      "k": 280,
+      "n": 31464,
+      "rate": 0.00889905924230867
+     }
+    }
+   }
+  },
+  "dv2_split_move__D_FRONT_0.778pct": {
+   "thresholds": {
+    "numu": 2.002392530441284,
+    "other": 2.3861650228500366,
+    "ncpi0": 1.819381058216095,
+    "nue": -4.089333772659302
+   },
+   "score_columns": {
+    "numu": "numu_devD_on_D",
+    "other": "other_devD_on_D",
+    "ncpi0": "ncpi0_devD_on_D",
+    "nue": "nue_devD_on_D"
+   },
+   "comparison": "P3 grid maximum on NESTED VALIDATION at BNB acceptance <= 0.778 % (an optimization diagnostic of the development study)",
+   "documented_reference": {
+    "nval": {
+     "ncdr_signal": {
+      "k": 728,
+      "n": 1494,
+      "rate": 0.48728246318607765
+     },
+     "bnb_background": {
+      "k": 49,
+      "n": 6424,
+      "rate": 0.007627646326276463
+     }
+    },
+    "holdout": {
+     "ncdr_signal": {
+      "k": 3614,
+      "n": 7507,
+      "rate": 0.4814173438124417
+     },
+     "bnb_background": {
+      "k": 280,
+      "n": 31464,
+      "rate": 0.00889905924230867
+     }
+    }
+   }
+  },
+  "dv2_split_move__D_FRONT_0.700pct": {
+   "thresholds": {
+    "numu": 2.002392530441284,
+    "other": 2.3861650228500366,
+    "ncpi0": 1.819381058216095,
+    "nue": -1.452397108078003
+   },
+   "score_columns": {
+    "numu": "numu_devD_on_D",
+    "other": "other_devD_on_D",
+    "ncpi0": "ncpi0_devD_on_D",
+    "nue": "nue_devD_on_D"
+   },
+   "comparison": "P3 grid maximum on NESTED VALIDATION at BNB acceptance <= 0.700 % (an optimization diagnostic of the development study)",
+   "documented_reference": {
+    "nval": {
+     "ncdr_signal": {
+      "k": 708,
+      "n": 1494,
+      "rate": 0.4738955823293173
+     },
+     "bnb_background": {
+      "k": 43,
+      "n": 6424,
+      "rate": 0.006693648816936488
+     }
+    },
+    "holdout": {
+     "ncdr_signal": {
+      "k": 3476,
+      "n": 7507,
+      "rate": 0.46303450113227657
+     },
+     "bnb_background": {
+      "k": 257,
+      "n": 31464,
+      "rate": 0.008168065090261887
+     }
+    }
+   }
+  },
+  "dv2_snap__A_LEGACY_HISTORICAL": {
+   "thresholds": {
+    "numu": 0.4,
+    "other": 0.2,
+    "ncpi0": -0.05,
+    "nue": -1.0
+   },
+   "score_columns": {
+    "numu": "numu_legacy_xml_on_A",
+    "other": "other_legacy_xml_on_A",
+    "ncpi0": "ncpi0_legacy_xml_on_A",
+    "nue": "nue_legacy_xml_on_A"
+   },
+   "comparison": "P1 (inherited XMLs, historical cuts)",
+   "documented_reference": {
+    "nval": {
+     "ncdr_signal": {
+      "k": 391,
+      "n": 1484,
+      "rate": 0.2634770889487871
+     },
+     "bnb_background": {
+      "k": 42,
+      "n": 6477,
+      "rate": 0.006484483557202408
+     }
+    },
+    "holdout": {
+     "ncdr_signal": {
+      "k": 1996,
+      "n": 7437,
+      "rate": 0.26838779077585045
+     },
+     "bnb_background": {
+      "k": 298,
+      "n": 31620,
+      "rate": 0.009424414927261227
+     }
+    }
+   }
+  },
+  "dv2_snap__A_DEV_FIXED": {
+   "thresholds": {
+    "numu": 0.4104418307542801,
+    "other": 1.8686582446098328,
+    "ncpi0": 2.5791828632354736,
+    "nue": -1.5343394875526428
+   },
+   "score_columns": {
+    "numu": "numu_devA_on_A",
+    "other": "other_devA_on_A",
+    "ncpi0": "ncpi0_devA_on_A",
+    "nue": "nue_devA_on_A"
+   },
+   "comparison": "P1 / P2 point A (identical to A_DEV_RETRAINED_MATCHED)",
+   "documented_reference": {
+    "nval": {
+     "ncdr_signal": {
+      "k": 612,
+      "n": 1484,
+      "rate": 0.4123989218328841
+     },
+     "bnb_background": {
+      "k": 44,
+      "n": 6477,
+      "rate": 0.006793268488497761
+     }
+    },
+    "holdout": {
+     "ncdr_signal": {
+      "k": 3056,
+      "n": 7437,
+      "rate": 0.4109183810676348
+     },
+     "bnb_background": {
+      "k": 237,
+      "n": 31620,
+      "rate": 0.007495256166982922
+     }
+    }
+   }
+  },
+  "dv2_snap__D_DEV_RETRAINED_MATCHED": {
+   "thresholds": {
+    "numu": 0.534059464931488,
+    "other": 1.9273422360420227,
+    "ncpi0": 2.6675355434417725,
+    "nue": -1.5343394875526428
+   },
+   "score_columns": {
+    "numu": "numu_devD_on_D",
+    "other": "other_devD_on_D",
+    "ncpi0": "ncpi0_devD_on_D",
+    "nue": "nue_devD_on_D"
+   },
+   "comparison": "P2 (each SP model retrained in its domain at the domain-A per-model signal efficiency; SP nue = the domain-A model)",
+   "documented_reference": {
+    "nval": {
+     "ncdr_signal": {
+      "k": 572,
+      "n": 1484,
+      "rate": 0.38544474393531
+     },
+     "bnb_background": {
+      "k": 38,
+      "n": 6477,
+      "rate": 0.005866913694611703
+     }
+    },
+    "holdout": {
+     "ncdr_signal": {
+      "k": 2884,
+      "n": 7437,
+      "rate": 0.38779077585047733
+     },
+     "bnb_background": {
+      "k": 237,
+      "n": 31620,
+      "rate": 0.007495256166982922
+     }
+    }
+   }
+  },
+  "dv2_snap__A_FRONT_0.780pct": {
+   "thresholds": {
+    "numu": 2.450474739074707,
+    "other": 1.7037747502326965,
+    "ncpi0": 2.3417880535125732,
+    "nue": -3.2204220294952393
+   },
+   "score_columns": {
+    "numu": "numu_devA_on_A",
+    "other": "other_devA_on_A",
+    "ncpi0": "ncpi0_devA_on_A",
+    "nue": "nue_devA_on_A"
+   },
+   "comparison": "P3 grid maximum on NESTED VALIDATION at BNB acceptance <= 0.780 % (an optimization diagnostic of the development study)",
+   "documented_reference": {
+    "nval": {
+     "ncdr_signal": {
+      "k": 715,
+      "n": 1484,
+      "rate": 0.48180592991913745
+     },
+     "bnb_background": {
+      "k": 49,
+      "n": 6477,
+      "rate": 0.007565230816736143
+     }
+    },
+    "holdout": {
+     "ncdr_signal": {
+      "k": 3582,
+      "n": 7437,
+      "rate": 0.481645824929407
+     },
+     "bnb_background": {
+      "k": 270,
+      "n": 31620,
+      "rate": 0.008538899430740038
+     }
+    }
+   }
+  },
+  "dv2_snap__A_FRONT_0.778pct": {
+   "thresholds": {
+    "numu": 2.450474739074707,
+    "other": 1.7037747502326965,
+    "ncpi0": 2.3417880535125732,
+    "nue": -3.2204220294952393
+   },
+   "score_columns": {
+    "numu": "numu_devA_on_A",
+    "other": "other_devA_on_A",
+    "ncpi0": "ncpi0_devA_on_A",
+    "nue": "nue_devA_on_A"
+   },
+   "comparison": "P3 grid maximum on NESTED VALIDATION at BNB acceptance <= 0.778 % (an optimization diagnostic of the development study)",
+   "documented_reference": {
+    "nval": {
+     "ncdr_signal": {
+      "k": 715,
+      "n": 1484,
+      "rate": 0.48180592991913745
+     },
+     "bnb_background": {
+      "k": 49,
+      "n": 6477,
+      "rate": 0.007565230816736143
+     }
+    },
+    "holdout": {
+     "ncdr_signal": {
+      "k": 3582,
+      "n": 7437,
+      "rate": 0.481645824929407
+     },
+     "bnb_background": {
+      "k": 270,
+      "n": 31620,
+      "rate": 0.008538899430740038
+     }
+    }
+   }
+  },
+  "dv2_snap__A_FRONT_0.700pct": {
+   "thresholds": {
+    "numu": 2.450474739074707,
+    "other": 2.2409900426864624,
+    "ncpi0": 1.799762487411499,
+    "nue": -1.9342334270477295
+   },
+   "score_columns": {
+    "numu": "numu_devA_on_A",
+    "other": "other_devA_on_A",
+    "ncpi0": "ncpi0_devA_on_A",
+    "nue": "nue_devA_on_A"
+   },
+   "comparison": "P3 grid maximum on NESTED VALIDATION at BNB acceptance <= 0.700 % (an optimization diagnostic of the development study)",
+   "documented_reference": {
+    "nval": {
+     "ncdr_signal": {
+      "k": 693,
+      "n": 1484,
+      "rate": 0.4669811320754717
+     },
+     "bnb_background": {
+      "k": 45,
+      "n": 6477,
+      "rate": 0.006947660954145438
+     }
+    },
+    "holdout": {
+     "ncdr_signal": {
+      "k": 3411,
+      "n": 7437,
+      "rate": 0.45865268253327957
+     },
+     "bnb_background": {
+      "k": 237,
+      "n": 31620,
+      "rate": 0.007495256166982922
+     }
+    }
+   }
+  },
+  "dv2_snap__D_FRONT_0.780pct": {
+   "thresholds": {
+    "numu": 1.8326807618141174,
+    "other": 2.339752197265625,
+    "ncpi0": 1.8243376016616821,
+    "nue": -1.590132236480713
+   },
+   "score_columns": {
+    "numu": "numu_devD_on_D",
+    "other": "other_devD_on_D",
+    "ncpi0": "ncpi0_devD_on_D",
+    "nue": "nue_devD_on_D"
+   },
+   "comparison": "P3 grid maximum on NESTED VALIDATION at BNB acceptance <= 0.780 % (an optimization diagnostic of the development study)",
+   "documented_reference": {
+    "nval": {
+     "ncdr_signal": {
+      "k": 713,
+      "n": 1484,
+      "rate": 0.4804582210242588
+     },
+     "bnb_background": {
+      "k": 50,
+      "n": 6477,
+      "rate": 0.0077196232823838196
+     }
+    },
+    "holdout": {
+     "ncdr_signal": {
+      "k": 3477,
+      "n": 7437,
+      "rate": 0.46752722872125857
+     },
+     "bnb_background": {
+      "k": 260,
+      "n": 31620,
+      "rate": 0.008222643896268185
+     }
+    }
+   }
+  },
+  "dv2_snap__D_FRONT_0.778pct": {
+   "thresholds": {
+    "numu": 1.8326807618141174,
+    "other": 2.339752197265625,
+    "ncpi0": 1.8243376016616821,
+    "nue": -1.590132236480713
+   },
+   "score_columns": {
+    "numu": "numu_devD_on_D",
+    "other": "other_devD_on_D",
+    "ncpi0": "ncpi0_devD_on_D",
+    "nue": "nue_devD_on_D"
+   },
+   "comparison": "P3 grid maximum on NESTED VALIDATION at BNB acceptance <= 0.778 % (an optimization diagnostic of the development study)",
+   "documented_reference": {
+    "nval": {
+     "ncdr_signal": {
+      "k": 713,
+      "n": 1484,
+      "rate": 0.4804582210242588
+     },
+     "bnb_background": {
+      "k": 50,
+      "n": 6477,
+      "rate": 0.0077196232823838196
+     }
+    },
+    "holdout": {
+     "ncdr_signal": {
+      "k": 3477,
+      "n": 7437,
+      "rate": 0.46752722872125857
+     },
+     "bnb_background": {
+      "k": 260,
+      "n": 31620,
+      "rate": 0.008222643896268185
+     }
+    }
+   }
+  },
+  "dv2_snap__D_FRONT_0.700pct": {
+   "thresholds": {
+    "numu": -1.3724569082260132,
+    "other": 2.339752197265625,
+    "ncpi0": 2.426621198654175,
+    "nue": -3.2204220294952393
+   },
+   "score_columns": {
+    "numu": "numu_devD_on_D",
+    "other": "other_devD_on_D",
+    "ncpi0": "ncpi0_devD_on_D",
+    "nue": "nue_devD_on_D"
+   },
+   "comparison": "P3 grid maximum on NESTED VALIDATION at BNB acceptance <= 0.700 % (an optimization diagnostic of the development study)",
+   "documented_reference": {
+    "nval": {
+     "ncdr_signal": {
+      "k": 669,
+      "n": 1484,
+      "rate": 0.4508086253369272
+     },
+     "bnb_background": {
+      "k": 45,
+      "n": 6477,
+      "rate": 0.006947660954145438
+     }
+    },
+    "holdout": {
+     "ncdr_signal": {
+      "k": 3303,
+      "n": 7437,
+      "rate": 0.4441306978620411
+     },
+     "bnb_background": {
+      "k": 266,
+      "n": 31620,
+      "rate": 0.008412397216951297
+     }
+    }
+   }
+  }
+ },
+ "cases": [
+  {
+   "dir": "mc/cases/wcl1116-aurora-ncdr/dv2_split_move",
+   "rows": 317,
+   "roles": {
+    "test": 161,
+    "fit": 123,
+    "nval": 33
+   }
+  },
+  {
+   "dir": "mc/cases/wcl1116-aurora-bnb/dv2_split_move",
+   "rows": 249,
+   "roles": {
+    "test": 128,
+    "fit": 90,
+    "nval": 31
+   }
+  },
+  {
+   "dir": "mc/cases/wcl1116-aurora-nuecc/dv2_split_move",
+   "rows": 399,
+   "roles": {
+    "test": 181,
+    "fit": 170,
+    "nval": 48
+   }
+  },
+  {
+   "dir": "beamoff_restricted/cases/wcl1116-fg-beamoff-train/dv2_split_move",
+   "rows": 98,
+   "roles": {
+    "fit": 51,
+    "test": 43,
+    "nval": 4
+   }
+  },
+  {
+   "dir": "mc/cases/wcl1116-aurora-ncdr/dv2_snap",
+   "rows": 306,
+   "roles": {
+    "test": 145,
+    "fit": 124,
+    "nval": 37
+   }
+  },
+  {
+   "dir": "mc/cases/wcl1116-aurora-bnb/dv2_snap",
+   "rows": 246,
+   "roles": {
+    "test": 123,
+    "fit": 91,
+    "nval": 32
+   }
+  },
+  {
+   "dir": "mc/cases/wcl1116-aurora-nuecc/dv2_snap",
+   "rows": 401,
+   "roles": {
+    "test": 196,
+    "fit": 164,
+    "nval": 41
+   }
+  },
+  {
+   "dir": "beamoff_restricted/cases/wcl1116-fg-beamoff-train/dv2_snap",
+   "rows": 108,
+   "roles": {
+    "test": 54,
+    "fit": 51,
+    "nval": 3
+   }
+  }
+ ],
+ "tags_total": {
+  "A_LEGACY_HISTORICAL__f32_threshold_flip": 0,
+  "A_LEGACY_HISTORICAL__score_equals_threshold": 0,
+  "A_LEGACY_HISTORICAL__joint_pass": 148,
+  "A_DEV_FIXED__f32_threshold_flip": 0,
+  "A_DEV_FIXED__score_equals_threshold": 0,
+  "A_DEV_FIXED__joint_pass": 239,
+  "D_DEV_RETRAINED_MATCHED__f32_threshold_flip": 0,
+  "D_DEV_RETRAINED_MATCHED__score_equals_threshold": 15,
+  "D_DEV_RETRAINED_MATCHED__joint_pass": 220,
+  "A_FRONT_0.780pct__f32_threshold_flip": 0,
+  "A_FRONT_0.780pct__score_equals_threshold": 1,
+  "A_FRONT_0.780pct__joint_pass": 260,
+  "A_FRONT_0.778pct__f32_threshold_flip": 0,
+  "A_FRONT_0.778pct__score_equals_threshold": 1,
+  "A_FRONT_0.778pct__joint_pass": 258,
+  "A_FRONT_0.700pct__f32_threshold_flip": 0,
+  "A_FRONT_0.700pct__score_equals_threshold": 0,
+  "A_FRONT_0.700pct__joint_pass": 222,
+  "D_FRONT_0.780pct__f32_threshold_flip": 0,
+  "D_FRONT_0.780pct__score_equals_threshold": 0,
+  "D_FRONT_0.780pct__joint_pass": 239,
+  "D_FRONT_0.778pct__f32_threshold_flip": 0,
+  "D_FRONT_0.778pct__score_equals_threshold": 0,
+  "D_FRONT_0.778pct__joint_pass": 239,
+  "D_FRONT_0.700pct__f32_threshold_flip": 0,
+  "D_FRONT_0.700pct__score_equals_threshold": 3,
+  "D_FRONT_0.700pct__joint_pass": 230,
+  "rows_with_nonfinite_input_A": 3,
+  "rows_with_nonfinite_input_D": 3
+ },
+ "cross_check_with_joint_study": {
+  "mc/cases/wcl1116-aurora-ncdr/dv2_split_move": {
+   "rows_in_study": 194,
+   "rows_not_in_study_by_role": {
+    "fit": 123
+   },
+   "decisions_differing_from_study_scores": {}
+  },
+  "mc/cases/wcl1116-aurora-bnb/dv2_split_move": {
+   "rows_in_study": 159,
+   "rows_not_in_study_by_role": {
+    "fit": 90
+   },
+   "decisions_differing_from_study_scores": {}
+  },
+  "mc/cases/wcl1116-aurora-nuecc/dv2_split_move": {
+   "rows_in_study": 229,
+   "rows_not_in_study_by_role": {
+    "fit": 170
+   },
+   "decisions_differing_from_study_scores": {}
+  },
+  "beamoff_restricted/cases/wcl1116-fg-beamoff-train/dv2_split_move": {
+   "rows_in_study": 47,
+   "rows_not_in_study_by_role": {
+    "fit": 51
+   },
+   "decisions_differing_from_study_scores": {}
+  },
+  "mc/cases/wcl1116-aurora-ncdr/dv2_snap": {
+   "rows_in_study": 182,
+   "rows_not_in_study_by_role": {
+    "fit": 124
+   },
+   "decisions_differing_from_study_scores": {}
+  },
+  "mc/cases/wcl1116-aurora-bnb/dv2_snap": {
+   "rows_in_study": 155,
+   "rows_not_in_study_by_role": {
+    "fit": 91
+   },
+   "decisions_differing_from_study_scores": {}
+  },
+  "mc/cases/wcl1116-aurora-nuecc/dv2_snap": {
+   "rows_in_study": 237,
+   "rows_not_in_study_by_role": {
+    "fit": 164
+   },
+   "decisions_differing_from_study_scores": {}
+  },
+  "beamoff_restricted/cases/wcl1116-fg-beamoff-train/dv2_snap": {
+   "rows_in_study": 57,
+   "rows_not_in_study_by_role": {
+    "fit": 51
+   },
+   "decisions_differing_from_study_scores": {}
+  }
+ },
+ "cut_vectors_sha256": "e46e661e1634cffd6a208d625cc31a0870c62443e07e325b449697a4c4d186e4"
+}

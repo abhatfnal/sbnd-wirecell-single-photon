@@ -125,6 +125,29 @@ The checks to run on EAF:
 Transfer: `round2/docs/SP_BDT_UPSTREAM_R4_FOLLOWUP.md` section 4 gives the commands, which Avinay runs with his own credentials,
 and the checksums.
 
+### 4a. Additions after your cross-site validation (2026-11-28)
+
+The details are in `round2/docs/SP_BDT_UPSTREAM_R4_EAF_FOLLOWUP2.md`. In short:
+- **Shipped νe final XML.**
+  - **File:** `XGB_nue_seed2_0923.xml`, 199,034,452 bytes, sha256
+    `6199d20294f4c20d78e995848a71561d656a45f6ee0c3c701317bda419f6edd2`.
+  - **Source:** it was untracked in the production wire-cell-data 99c6497f worktree, which is why your clone lacks it.
+  - **Transfer:** `transfer/shipped_nue_final_wcl1116/uboone/weights/`.
+  - **Use:** link it into your clone at `uboone/weights/` and pass the clone as `--shipped`. It is needed only for the shipped
+    (domain-A) closure; the released chain uses the release's own copy (`9912f6f2…`).
+- **Threshold extension `upstream_r4_dev_fixture_v1_thresholds_v1`.**
+  - **Content:** 18 documented development cut vectors and the expected per-model and joint decisions on the fixture SP rows.
+  - **Rule:** `float64(score) > float64(threshold)`. There are 20 ncpi0 ties, so `>=` fails.
+  - **Check:** run `check_sp_decisions_fixture.py`, which is in the extension.
+  - **Limit:** historical development thresholds, for technical equivalence only.
+- **Official generation provenance (§3 there).**
+  - The official Gen2 MC was generated on Aurora, and the seed policy is clock-based `'random'`.
+  - Our configL NC Δ / νe CC are independent by construction (gsimple flux).
+  - Our BNB shares the official GEN configuration. The seed cross-match there establishes only *potential* generator identity.
+  - Your predicted-ID membership lookup decides it, using the restricted package `upstream_r4_gen_seed_crossmatch_v2`, which
+    supersedes v1.
+  - Official CV independence is undetermined.
+
 ## 5. Answers to your open questions (readiness report §9)
 
 - **Q5: νe level-1 values when `br_filled == 0`.** The chain runs the level-1 models without a `br_filled` gate. On all 593,723

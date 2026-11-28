@@ -1,0 +1,83 @@
+{
+ "label": "OFFICIAL vs AURORA-TRAINING GEN SEED CROSS-MATCH (read-only logs; no artROOT or event content read) -- PROVENANCE ONLY",
+ "mechanism": "NuRandomService 'random' policy (nurandom v1_11_05 RandomPolicy.h): master = 1 + (system_clock ns since epoch) mod 900000000 unless masterSeed is configured; engine seeds = successive draws of std::default_random_engine(master) mapped to [1, 900000000] in engine-registration order",
+ "official": {
+  "productions": {
+   "EX_A": {
+    "gen_jobs": 1224300,
+    "ok": 1065789,
+    "subruns": 12243,
+    "construction_only": 158051,
+    "policies": {
+     "random": 1065789,
+     "NaN": 158511
+    }
+   },
+   "EX_B": {
+    "gen_jobs": 1226700,
+    "ok": 1224319,
+    "subruns": 12267,
+    "construction_only": 2286,
+    "policies": {
+     "random": 1224319,
+     "NaN": 2381
+    }
+   },
+   "PILOT": {
+    "gen_jobs": 210000,
+    "ok": 209998,
+    "subruns": 2100,
+    "construction_only": 0,
+    "policies": {
+     "random": 209998,
+     "NaN": 2
+    }
+   }
+  },
+  "status": {
+   "ok": 2500106,
+   "construction_only": 160337,
+   "no_log": 480,
+   "no_seeds": 77
+  },
+  "generator_seed_values_repeated_within_official": 6118,
+  "gen_jobs_sharing_a_generator_seed_within_official": 12246
+ },
+ "ours_bnb": {
+  "gen_logs": 226316,
+  "status": {
+   "ok": 226316
+  },
+  "policies": {
+   "random": 226316
+  }
+ },
+ "crossmatch": {
+  "generator_seed_matches": 1046,
+  "our_gen_jobs_matched": 1043,
+  "our_events_in_matched_gen_jobs": 2851,
+  "official_subruns_matched": 1026,
+  "master_seed_matches": 626,
+  "master_and_generator_both_match": 626,
+  "by_official_production": {
+   "EX_B": 504,
+   "EX_A": 459,
+   "PILOT": 83
+  },
+  "expected_if_uniform": 669.0009088755555,
+  "note": "a generator-seed match between jobs with the same GEN configuration (same wrapper, flux files, engine set) gives the same GENIE stream: the first min(n_ours, n_official) generated events are identical; whether such an event is in an official EVALUATION file depends on the official stream filter and must be checked by EAF from the official file lists (filter uuid in the file name) -- not done here"
+ },
+ "configl_value_coincidences": {
+  "n": 868,
+  "note": "configL (gsimple configL-v1 flux, linearMapping) vs official dk2nu GEN: a coincident seed VALUE does not give a common event stream (different flux driver and input files)"
+ },
+ "wall_s": 255.3,
+ "labels": "EX_A, EX_B = the two May 2026 official exclusive (EX) GEN productions behind EX_ncdeltarad / EX_nuecc v10_14_02_05; PILOT = the 2026-05-05 pilot (v10_14_02_04). The label -> production-area map is in the restricted package only.",
+ "interpretation": [
+  "A shared generator seed establishes POTENTIAL generator identity only, conditional on the identical GEN configuration and on the same position k in the generated event sequence (k <= min of the two jobs' event counts).",
+  "our_events_in_matched_gen_jobs / all Aurora BNB events (2,851 / 626,441 = 0.46 %) is the fraction of our BNB events that belong to matched-seed jobs; it is NOT a measured overlap with the official evaluation samples.",
+  "Whether any such event is in an official evaluation sample requires the official stream filter decision and SAM membership: only EAF's predicted-ID membership lookup can establish it.",
+  "generator_seed_values_repeated_within_official counts shared seeds among official GEN jobs; the number of duplicate events that survive the stream filters into the evaluation samples is not measured here.",
+  "The official CV GEN-stage seeds were not retained; CV generator independence is undetermined."
+ ]
+}

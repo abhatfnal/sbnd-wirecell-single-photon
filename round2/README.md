@@ -90,6 +90,21 @@ Xuyang's recommended upstream models `numu_round3af` and `nue_round4_ruleA_v2` (
   R1 / R2 with simulation-only correction evidence (`tools/verify_sim_dqdx_logs.py`).
 - Report: `docs/SP_BDT_UPSTREAM_R4_FOLLOWUP.md`. EAF handoff: `docs/EAF_HANDOFF_UPSTREAM_CHAIN_BUNDLE.md`.
 
+**EAF follow-up 2 (2026-11-28).** Report: `docs/SP_BDT_UPSTREAM_R4_EAF_FOLLOWUP2.md`. EAF passed the cross-site fixture. This
+follow-up adds:
+- **Shipped νe final XML.** `XGB_nue_seed2_0923.xml` (sha256 `6199d202…`) is an untracked file in the production worktree. It is
+  identified, verified and staged read-only for transfer. It is not in Git.
+- **Threshold extension.** `upstream_r4_dev_fixture_v1_thresholds_v1` holds the documented domain-A/D development cut vectors and
+  the expected decisions. Builder: `tools/build_fixture_threshold_extension.py`; standalone checker:
+  `tools/check_sp_decisions_fixture.py`.
+- **Official Gen2 generation provenance.** Thomas's Aurora logs, plus a read-only GEN-seed cross-match
+  (`tools/scan_gen_seed_logs.py`).
+  - A shared seed means *potential* generator identity only. The provisional counts are not bounds until EAF's lookup, and official
+    CV independence is undetermined.
+  - Event-level rows and paths are kept only in the restricted package.
+- **Proposed policies, not adopted:** `docs/SP_GENERATOR_INDEPENDENCE_POLICY_PROPOSAL.md` covers generator-duplicate-aware
+  partitioning and a deterministic, non-overlapping seed registry.
+
 **Ownership.** Avinay owns SP numu / SP other / SP ncpi0 and the SP nue decision. Xuyang and Matteo own the upstream νμ
 (`numu_score`) and νe (`nue_score`) taggers, which are **not** SP numu / SP nue.
 
