@@ -47,3 +47,6 @@ patched/
 
 # Jupyter autosave copies
 **/.ipynb_checkpoints/
+
+# Jupyter
+.ipynb_checkpoints/

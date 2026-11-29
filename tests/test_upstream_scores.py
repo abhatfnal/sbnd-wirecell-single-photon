@@ -63,7 +63,7 @@ def test_sp_dependency_map_matches_committed_input_tables():
 def test_no_scores_or_overlays_of_official_samples_in_the_repo():
     bad = [p for p in (REPO / "tables").rglob("*") if p.is_file() and ("overlay" in p.name.lower() or p.name.startswith("up_") or "upstream_scores" in p.name)]
     assert not bad, bad
-    allowed = {"release_audit.json", "release_file_hashes.csv", "required_inputs.csv", "baseline_artifact_hashes.csv", "schema_audit_branches.csv", "schema_audit_summary.json", "sample_applicability.csv", "official_id_space_summary.csv", "beam_off_membership_ledger.csv", "membership_audit_result.csv", "fixture_closure_report.json", "membership_audit_summary.json", "official_vs_aurora_membership.csv", "generator_provenance_facts.csv", "beam_off_exposure_ledger_by_partition.csv", "sp_decision_closure_report.json", "gen_overlap_lookup_summary.json", "official_independence_verdicts_v2.csv"}
+    allowed = {"release_audit.json", "release_file_hashes.csv", "required_inputs.csv", "baseline_artifact_hashes.csv", "schema_audit_branches.csv", "schema_audit_summary.json", "sample_applicability.csv", "official_id_space_summary.csv", "membership_audit_result.csv", "fixture_closure_report.json", "membership_audit_summary.json", "official_vs_aurora_membership.csv", "generator_provenance_facts.csv", "beam_off_exposure_ledger_by_partition.csv", "sp_decision_closure_report.json", "gen_overlap_lookup_summary.json", "official_independence_verdicts_v2.csv", "legacy_scorer_audit_report.json", "legacy_baseline_pivotal_candidates.csv", "legacy_baseline_sideband_cut_proximity.csv", "legacy_baseline_expected_migration_bound.csv", "legacy_audit_required_inputs.csv"}
     assert {p.name for p in (REPO / "tables/upstream_release").iterdir()} <= allowed        # metadata / provenance only: no score table of any sample
 
 
@@ -454,3 +454,32 @@ def test_committed_closure_and_lookup_reports():
     v = pd.read_csv(T / "official_independence_verdicts_v2.csv"); cv = v[v.official_sample.str.startswith("bnb_cv") & v.compared_with.eq("Aurora BNB")].verdict.iloc[0]; assert cv == "UNDETERMINED_INDEPENDENCE"
     assert not v.basis.str.contains("job id differ|names differ", case=False).any()                                  # no verdict rests on names / job ids alone
     assert not any(p.name.endswith(".parquet") for p in T.iterdir())                                                  # the event-level ledger lives outside the repository
+
+
+def test_legacy_scorer_audit_against_root_and_disclosure_hygiene():
+    import importlib.util, types
+    sp = importlib.util.spec_from_file_location("la", REPO / "scripts/legacy_bdt_scorer_audit.py"); la = importlib.util.module_from_spec(sp); sp.loader.exec_module(la)
+    from sbnd_single_photon.bdt import _Tree
+    # one stump: x < 1 -> leaf 0.5 (left), x >= 1 -> leaf -0.5 (right). A value EQUAL to the cut goes left in bdt.py and RIGHT in TMVA.
+    stump = _Tree(np.array([0, -1, -1]), np.array([1.0, 0, 0]), np.array([1, -1, -1]), np.array([2, -1, -1]), np.array([0.0, 0.5, -0.5])); b = types.SimpleNamespace(boost=np.array([1.0]), trees=[stump])
+    X = np.array([[1.0], [0.5], [2.0]]); v_orig = la.walk(b, X, False, False, "tanh"); v_tmva = la.walk(b, X, True, True, "logistic")
+    assert v_orig[0] > 0 > v_tmva[0] and np.allclose(v_orig[1:], v_tmva[1:], atol=1e-6) and v_orig[1] > 0 > v_orig[2]                         # only the tie row differs in direction
+    assert np.isnan(la.walk(b, np.array([[np.nan]]), True, True, "logistic")[0])
+    r = json.loads((REPO / "tables/upstream_release/legacy_scorer_audit_report.json").read_text())
+    for m, n in (("numu", 2124), ("other", 2124), ("ncpi0", 2121), ("nue", 2124)):
+        assert r["impl_vs_root"][m]["tmva_equivalent"]["v_bit_equal"] == n and r["impl_vs_root"][m]["tmva_equivalent"]["v_max_abs_diff"] == 0.0          # bit-exact to ROOT TMVA
+        assert r["impl_vs_root"][m]["original"]["v_bit_equal"] < 10 and r["impl_vs_root"][m]["original"]["v_max_abs_diff"] > 1e-9
+    assert all(r["xml_sha256_matches_committed_reference"].values()) and all(d["candidate_joint_migrations"] == 0 and d["event_joint_migrations"] == 0 for d in r["decisions"].values())
+    assert sum(r["attribution"][m][k] for m in r["attribution"] for k in r["attribution"][m]) == 4 and all("exact_tie_float32" in k for m in r["attribution"] for k in r["attribution"][m])
+    piv = pd.read_csv(REPO / "tables/upstream_release/legacy_baseline_pivotal_candidates.csv"); assert (piv[piv.delta == 1e-6].pivotal_within_delta == 0).all() and (piv.exactly_at_threshold == 0).all()
+    side = pd.read_csv(REPO / "tables/upstream_release/legacy_baseline_sideband_cut_proximity.csv"); assert (side[side.delta == 1e-6].within_delta_of_sideband_cut == 0).all()
+    bound = pd.read_csv(REPO / "tables/upstream_release/legacy_baseline_expected_migration_bound.csv"); assert (bound.expected_flips_upper_bound_at_wilson_hi < 1.0).all()
+    req = pd.read_csv(REPO / "tables/upstream_release/legacy_audit_required_inputs.csv"); assert req.bdt_variable.nunique() == 217
+    # disclosure hygiene of what this integration publishes
+    sch = pd.read_csv(REPO / "tables/upstream_release/schema_audit_branches.csv"); assert "url" not in sch.columns
+    tracked = subprocess.run(["git", "ls-files"], cwd=REPO, capture_output=True, text=True).stdout.splitlines(); assert "tables/upstream_release/beam_off_membership_ledger.csv" not in tracked
+    import re as _re
+    for f in [p for p in tracked if p.startswith(("docs/analysis/UPSTREAM_", "docs/analysis/PROPOSAL_")) or p.startswith("tables/upstream_release/")]:
+        txt = (REPO / f).read_text(errors="ignore") if (REPO / f).suffix in (".md", ".csv", ".json", ".yaml") else ""
+        assert "Wester" not in txt and "/lus/" not in txt and "neutrinoGPU" not in txt and "yuhw" not in txt, f
+        assert not _re.search(r"filter-gen-[0-9a-f]{4}-[0-9a-f]{4}", txt), f

@@ -14,13 +14,13 @@ Verdicts (VERDICTS): CONFIRMED_IDENTICAL_FILE; CONFIRMED_SHARED_GENERATOR_ANCEST
 SHARED_SEED_REQUIRES_VERIFICATION; NUMERICAL_COLLISION_NO_ANCESTRY (same run/subrun/event numbers, no shared ancestry: a coincidence of distinct productions); ESTABLISHED_DISJOINT (data files with no file in common,
 or a documented distinct seed namespace); UNDETERMINED_INDEPENDENCE. Different job ids alone never establish independence.
 """
-import re, sys
+import os, re, sys
 from pathlib import Path
 import numpy as np, pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from sbnd_single_photon import samples as S
 
-REPO = Path(__file__).resolve().parents[1]; OUT = REPO / "tables" / "upstream_release"; SPD = Path("/exp/sbnd/data/users/abhat/single_photon_ncdelta")
+REPO = Path(__file__).resolve().parents[1]; OUT = REPO / "tables" / "upstream_release"; SPD = Path("/exp/sbnd/data/users/abhat/single_photon_ncdelta"); RESTRICTED = SPD / "restricted_membership"       # per-file training-half ledgers live here, never in Git
 GENID = re.compile(r"((?:Gen2_2026-)?[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}(?:-[0-9a-f]{4})?)")
 SAMPLES = ["bnb_cv", "nuecc", "official_gen2_ncdelta", "beam_off", "beam_on_open", "run3bnb"]
 
@@ -111,7 +111,7 @@ def official_table(prod="nov16") -> pd.DataFrame:
 def main():
     cmd = sys.argv[1]
     if cmd == "ledger":
-        L = beam_off_ledger(); L.to_csv(OUT / "beam_off_membership_ledger.csv", index=False); g = id_space_summary(); g.to_csv(OUT / "official_id_space_summary.csv", index=False)
+        L = beam_off_ledger(); RESTRICTED.mkdir(parents=True, exist_ok=True); os.chmod(RESTRICTED, 0o700); L.to_csv(RESTRICTED / "beam_off_membership_ledger.csv", index=False); os.chmod(RESTRICTED / "beam_off_membership_ledger.csv", 0o600); g = id_space_summary(); g.to_csv(OUT / "official_id_space_summary.csv", index=False)
         print(L.groupby(["parity", "policy_class"]).size()); print(g.to_string())
         old = beam_off_ledger("old_fg1"); print("old and Nov16 beam-off name sets identical:", set(old.name) == set(L.name))
     elif cmd == "aurora":

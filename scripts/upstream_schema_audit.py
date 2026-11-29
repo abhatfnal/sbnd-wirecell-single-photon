@@ -39,14 +39,14 @@ def main():
                 try:
                     f = uproot.open(urls[i]); wc = set(f["recTreeWireCell"].keys()); rec = set(f["recTree"].keys()); keys = wc | rec; mc = s not in ("beam_off", "beam_on_open", "run3bnb")
                     miss = sorted(b for b in need if b not in keys); miss_mc = sorted(b for b in MC_ONLY if b not in keys) if mc else []
-                    rows.append(dict(production=prod, sample=s, file_index=int(i), url=urls[i], n_wc_branches=len(wc), n_required=len(need), n_missing=len(miss), missing=";".join(miss[:60]), n_missing_mc_truth_or_weights=len(miss_mc), missing_mc=";".join(miss_mc), error=""))
+                    rows.append(dict(production=prod, sample=s, file_index=int(i), n_wc_branches=len(wc), n_required=len(need), n_missing=len(miss), missing=";".join(miss[:60]), n_missing_mc_truth_or_weights=len(miss_mc), missing_mc=";".join(miss_mc), error=""))
                 except Exception as e:
-                    rows.append(dict(production=prod, sample=s, file_index=int(i), url=urls[i], error=repr(e)[:200]))
+                    rows.append(dict(production=prod, sample=s, file_index=int(i), error=repr(e)[:200]))
             print(prod, s, [(r.get("n_missing"), r.get("error")) for r in rows[-len(pick):]], flush=True)
     df = pd.DataFrame(rows); df.to_csv(OUT / "schema_audit_branches.csv", index=False)
     (OUT / "schema_audit_summary.json").write_text(json.dumps(dict(n_required_branches=len(need), files_checked=int(len(df)), files_with_error=int((df.error.fillna("") != "").sum()),
                                                                  complete_files=int(((df.get("n_missing", pd.Series(dtype=float)) == 0)).sum())), indent=1) + "\n")
-    print(df.drop(columns=["url", "missing"], errors="ignore").to_string())
+    print(df.drop(columns=["missing"], errors="ignore").to_string())
 
 
 if __name__ == "__main__":
